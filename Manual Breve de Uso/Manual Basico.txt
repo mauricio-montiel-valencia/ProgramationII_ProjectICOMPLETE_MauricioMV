@@ -1,0 +1,21 @@
+Para iniciar el proyecto,
+
+1. Abra un motor de base de datos, preferiblemente MySQL, ya que para ese motor esta diseñado el proyecto, si prefiere usar otro tendrá que descargar las librerías correspondientes de Java para el proyecto hecho en NetBeans y pegarlas en el archivo tipo pom del proyecto, dichas librerías las puede conseguir en internet o en su defecto preguntárselo a la AI de su preferencia
+
+2. Cree una Base de datos de nombre: project1
+
+3. copie los Scripts de la BD que anote en la otra carpeta, peguelos y los crea.
+
+4. Abra el proyecto hecho en Java NetBeans
+
+5. Ejecute el programa dandole al boton de "play" o en su defecto f6
+
+ - Que hacer si no ejecuta?
+
+  * Pruebe utilizando la combinacion de teclas "Shift" + "f6"
+
+  * Si no sucediese nada entonces utilice la siguiente combinacion de teclas: "Shift" + "fn" + "f6"
+
+
+6. Una vez iniciado el programa simplemente disfrute, ya que las ventanas son muy intuitivas y es facil saber que hace 
+   cada una al igual que los elementos graficos correspondientes

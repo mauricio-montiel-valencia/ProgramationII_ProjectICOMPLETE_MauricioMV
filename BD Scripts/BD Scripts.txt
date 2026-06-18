@@ -1,0 +1,66 @@
+Tabla calendar: 
+
+CREATE TABLE `calendar` (
+  `idcalendar` int NOT NULL AUTO_INCREMENT,
+  `status` varchar(45) NOT NULL,
+  `calendarDate` date DEFAULT NULL,
+  PRIMARY KEY (`idcalendar`)
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+
+Tabla reservation_managements:
+
+CREATE TABLE `reservation_managements` (
+  `idreservation_managements` int NOT NULL AUTO_INCREMENT,
+  `resourceName` varchar(45) NOT NULL,
+  `startDate` date DEFAULT NULL,
+  `startHour` time DEFAULT NULL,
+  `finalDate` date DEFAULT NULL,
+  `finalHour` time DEFAULT NULL,
+  `reason` varchar(100) NOT NULL,
+  `status` varchar(45) NOT NULL,
+  `idusers` int NOT NULL,
+  `idcalendar` int NOT NULL,
+  PRIMARY KEY (`idreservation_managements`),
+  KEY `idUsers_FK_idx` (`idusers`),
+  KEY `idCalendar_FK_idx` (`idcalendar`),
+  CONSTRAINT `idCalendar_FK` FOREIGN KEY (`idcalendar`) REFERENCES `calendar` (`idcalendar`),
+  CONSTRAINT `idUsers_FK` FOREIGN KEY (`idusers`) REFERENCES `users` (`idusers`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+
+Tabla resourcem_gear:
+
+CREATE TABLE `resourcem_gear` (
+  `idresourcem_gear` int NOT NULL AUTO_INCREMENT,
+  `resourceGearName` varchar(45) DEFAULT NULL,
+  `resourceGearBrand` varchar(45) DEFAULT NULL,
+  `resourceGearModel` varchar(45) DEFAULT NULL,
+  `resourceGearSerial` int DEFAULT NULL,
+  `resourceGearStatus` varchar(45) DEFAULT NULL,
+  PRIMARY KEY (`idresourcem_gear`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+
+Tabla resourcem_space:
+
+CREATE TABLE `resourcem_space` (
+  `idResourceName_Space` int NOT NULL AUTO_INCREMENT,
+  `ReSName` varchar(45) DEFAULT NULL,
+  `ReSCapacity` int DEFAULT NULL,
+  `ReSLocation` varchar(45) DEFAULT NULL,
+  `ReSType` varchar(45) DEFAULT NULL,
+  `ReSRestrictions` varchar(45) DEFAULT NULL,
+  PRIMARY KEY (`idResourceName_Space`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+
+Tabla users:
+
+CREATE TABLE `users` (
+  `idusers` int NOT NULL AUTO_INCREMENT,
+  `userName` varchar(45) NOT NULL,
+  `userPassword` varchar(45) NOT NULL,
+  `userType` varchar(45) NOT NULL,
+  PRIMARY KEY (`idusers`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
